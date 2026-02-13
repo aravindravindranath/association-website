@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Apply for {{ program.name }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h2>Apply for {{ program.name }}</h2>
+            
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5>Program Details</h5>
+                    <p>{{ program.description }}</p>
+                    
+                    <h6>Eligibility Criteria:</h6>
+                    <p>{{ program.eligibility_criteria }}</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-body">
+                    <h5>Application Form</h5>
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Please explain your situation *</label>
+                            <textarea name="reason" class="form-control" rows="6" required></textarea>
+                            <div class="form-text">Provide details about why you need this assistance</div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Supporting Documents (Optional)</label>
+                            <input type="file" name="supporting_documents" class="form-control">
+                            <div class="form-text">Upload any relevant documents (medical bills, receipts, etc.)</div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Submit Application</button>
+                        <a href="{% url 'welfare:programs' %}" class="btn btn-secondary">Cancel</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

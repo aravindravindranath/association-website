@@ -1,0 +1,378 @@
+Non-Profit Association Website - Project Structure
+==================================================
+
+association-website/
+│
+├── 📁 config/                          # Django project configuration
+│   ├── __init__.py
+│   ├── settings.py                     # Main settings file
+│   ├── urls.py                         # Root URL configuration
+│   ├── wsgi.py                         # WSGI configuration
+│   └── asgi.py                         # ASGI configuration
+│
+├── 📁 members/                         # Member management app
+│   ├── __init__.py
+│   ├── models.py                       # Member model (custom User)
+│   ├── views.py                        # Registration, login, profile views
+│   ├── forms.py                        # Registration and profile forms
+│   ├── urls.py                         # Member-related URLs
+│   ├── admin.py                        # Admin configuration
+│   └── apps.py                         # App configuration
+│
+├── 📁 events/                          # Event management app
+│   ├── __init__.py
+│   ├── models.py                       # Event and EventRegistration models
+│   ├── views.py                        # Event listing, detail, RSVP
+│   ├── urls.py                         # Event URLs
+│   ├── admin.py                        # Event admin
+│   └── apps.py                         # App configuration
+│
+├── 📁 payments/                        # Payment processing app
+│   ├── __init__.py
+│   ├── models.py                       # Payment, MembershipPlan, Donation
+│   ├── views.py                        # Payment processing views
+│   ├── urls.py                         # Payment URLs
+│   ├── admin.py                        # Payment admin
+│   └── apps.py                         # App configuration
+│
+├── 📁 welfare/                         # Welfare programs app
+│   ├── __init__.py
+│   ├── models.py                       # WelfareProgram, WelfareRequest
+│   ├── views.py                        # Program listing, applications
+│   ├── urls.py                         # Welfare URLs
+│   ├── admin.py                        # Welfare admin
+│   └── apps.py                         # App configuration
+│
+├── 📁 news/                            # News and announcements app
+│   ├── __init__.py
+│   ├── models.py                       # NewsArticle model
+│   ├── views.py                        # News listing and detail
+│   ├── urls.py                         # News URLs
+│   ├── admin.py                        # News admin
+│   └── apps.py                         # App configuration
+│
+├── 📁 templates/                       # HTML templates
+│   ├── base.html                       # Base template with navigation
+│   ├── home.html                       # Homepage
+│   │
+│   ├── 📁 members/                     # Member templates
+│   │   ├── register.html               # Registration form
+│   │   ├── login.html                  # Login form
+│   │   ├── profile.html                # Member profile view
+│   │   ├── edit_profile.html           # Profile editing
+│   │   └── directory.html              # Member directory
+│   │
+│   ├── 📁 events/                      # Event templates
+│   │   ├── list.html                   # Event listing
+│   │   └── detail.html                 # Event detail with RSVP
+│   │
+│   ├── 📁 payments/                    # Payment templates
+│   │   ├── membership_plans.html       # Membership plan listing
+│   │   ├── checkout.html               # Payment checkout
+│   │   ├── history.html                # Payment history
+│   │   └── donate.html                 # Donation form
+│   │
+│   ├── 📁 welfare/                     # Welfare templates
+│   │   ├── programs.html               # Program listing
+│   │   ├── apply.html                  # Application form
+│   │   └── my_requests.html            # User's applications
+│   │
+│   └── 📁 news/                        # News templates
+│       ├── list.html                   # News listing
+│       └── detail.html                 # Article detail
+│
+├── 📁 static/                          # Static files (CSS, JS, images)
+│   └── 📁 css/
+│       └── custom.css                  # Custom styles
+│
+├── 📁 media/                           # User-uploaded files
+│   ├── 📁 profiles/                    # Profile pictures
+│   ├── 📁 events/                      # Event images
+│   ├── 📁 news/                        # News images
+│   └── 📁 welfare_docs/                # Welfare documents
+│
+├── 📁 staticfiles/                     # Collected static files (production)
+│
+├── 📄 manage.py                        # Django management script
+├── 📄 requirements.txt                 # Python dependencies
+├── 📄 .env.example                     # Environment variables template
+├── 📄 .env                             # Environment variables (create this)
+├── 📄 .gitignore                       # Git ignore rules
+├── 📄 db.sqlite3                       # SQLite database (development)
+│
+├── 📄 README.md                        # Project introduction
+├── 📄 GETTING_STARTED.md               # Quick start guide
+├── 📄 SETUP_GUIDE.md                   # Detailed setup instructions
+├── 📄 PROJECT_OVERVIEW.md              # Complete documentation
+├── 📄 PRODUCTION_CHECKLIST.md          # Deployment checklist
+├── 📄 PROJECT_STRUCTURE.txt            # This file
+│
+├── 📄 quickstart.bat                   # Windows setup script
+└── 📄 init_data.py                     # Initial data loader
+
+
+Key Files Explained
+===================
+
+Configuration Files:
+-------------------
+config/settings.py      - Django settings (database, apps, middleware)
+config/urls.py          - Main URL routing
+.env                    - Environment variables (SECRET_KEY, database, etc.)
+requirements.txt        - Python package dependencies
+
+Models (Database):
+-----------------
+members/models.py       - Member (custom User model)
+events/models.py        - Event, EventRegistration
+payments/models.py      - Payment, MembershipPlan, Donation
+welfare/models.py       - WelfareProgram, WelfareRequest
+news/models.py          - NewsArticle
+
+Views (Logic):
+-------------
+members/views.py        - Registration, login, profile management
+events/views.py         - Event listing, detail, RSVP
+payments/views.py       - Payment processing, donations
+welfare/views.py        - Program listing, applications
+news/views.py           - News listing and detail
+
+Templates (HTML):
+----------------
+templates/base.html     - Base template with navigation and footer
+templates/home.html     - Homepage with feature cards
+templates/*/            - App-specific templates
+
+Admin:
+------
+*/admin.py              - Django admin configuration for each app
+
+
+URL Structure
+=============
+
+Public URLs:
+-----------
+/                                   - Homepage
+/members/register/                  - Member registration
+/members/login/                     - Member login
+/events/                            - Event listing
+/events/<id>/                       - Event detail
+/news/                              - News listing
+/news/<slug>/                       - Article detail
+/welfare/                           - Welfare programs
+/payments/donate/                   - Donation page
+
+Member URLs (login required):
+----------------------------
+/members/profile/                   - View profile
+/members/profile/edit/              - Edit profile
+/members/directory/                 - Member directory
+/events/<id>/register/              - Register for event
+/events/<id>/cancel/                - Cancel registration
+/payments/membership-plans/         - View membership plans
+/payments/history/                  - Payment history
+/welfare/<id>/apply/                - Apply for program
+/welfare/my-requests/               - View applications
+
+Admin URLs:
+----------
+/admin/                             - Django admin panel
+
+
+Database Models
+===============
+
+Member:
+-------
+- Personal info (name, email, phone, address)
+- Membership details (type, status, dates)
+- Emergency contact
+- Profile (bio, skills, interests)
+- Preferences (notifications)
+
+Event:
+------
+- Event details (title, description, type)
+- Date/time information
+- Location
+- Capacity and registration settings
+- Publishing status
+
+EventRegistration:
+-----------------
+- Links member to event
+- Registration status
+- Guest count
+
+Payment:
+--------
+- Payment details (amount, type, method)
+- Status tracking
+- Transaction IDs
+- Links to membership plans
+
+MembershipPlan:
+--------------
+- Plan details (name, description)
+- Pricing and duration
+- Membership type
+
+Donation:
+---------
+- Donor information
+- Amount and type
+- Anonymous option
+
+WelfareProgram:
+--------------
+- Program details
+- Program type
+- Eligibility criteria
+
+WelfareRequest:
+--------------
+- Application details
+- Status tracking
+- Document uploads
+
+NewsArticle:
+-----------
+- Article content
+- Category
+- Featured status
+- Author
+
+
+Technology Stack
+================
+
+Backend:
+--------
+- Django 5.0                        - Web framework
+- Python 3.8+                       - Programming language
+- SQLite/PostgreSQL                 - Database
+
+Frontend:
+---------
+- Bootstrap 5                       - CSS framework
+- Bootstrap Icons                   - Icon library
+- Django Templates                  - Template engine
+
+Libraries:
+----------
+- django-crispy-forms              - Form styling
+- crispy-bootstrap5                - Bootstrap 5 support
+- Pillow                           - Image processing
+- python-decouple                  - Environment variables
+- stripe                           - Payment processing
+- psycopg2-binary                  - PostgreSQL adapter
+- django-phonenumber-field         - Phone number handling
+
+
+Development Workflow
+====================
+
+1. Activate virtual environment:
+   venv\Scripts\activate
+
+2. Make model changes:
+   Edit models.py files
+
+3. Create migrations:
+   python manage.py makemigrations
+
+4. Apply migrations:
+   python manage.py migrate
+
+5. Run development server:
+   python manage.py runserver
+
+6. Access admin panel:
+   http://localhost:8000/admin
+
+7. Test features:
+   http://localhost:8000
+
+
+Common Commands
+===============
+
+Development:
+-----------
+python manage.py runserver          - Start development server
+python manage.py shell              - Open Django shell
+python manage.py dbshell            - Open database shell
+
+Database:
+---------
+python manage.py makemigrations     - Create migrations
+python manage.py migrate            - Apply migrations
+python manage.py showmigrations     - Show migration status
+
+Users:
+------
+python manage.py createsuperuser    - Create admin user
+python manage.py changepassword     - Change user password
+
+Static Files:
+------------
+python manage.py collectstatic      - Collect static files
+
+Testing:
+--------
+python manage.py test               - Run tests
+python manage.py check              - Check for issues
+python manage.py check --deploy     - Check deployment readiness
+
+
+File Permissions
+================
+
+Writable directories (for uploads):
+- media/
+- media/profiles/
+- media/events/
+- media/news/
+- media/welfare_docs/
+
+Read-only in production:
+- static/
+- templates/
+- All Python files
+
+
+Security Notes
+==============
+
+Development:
+-----------
+- DEBUG = True
+- SQLite database
+- Console email backend
+- Simple payment flow
+
+Production:
+----------
+- DEBUG = False
+- PostgreSQL database
+- SMTP email backend
+- Stripe integration
+- HTTPS enabled
+- Strong SECRET_KEY
+- Restricted ALLOWED_HOSTS
+
+
+Next Steps
+==========
+
+1. Review GETTING_STARTED.md for setup
+2. Follow SETUP_GUIDE.md for detailed instructions
+3. Read PROJECT_OVERVIEW.md for features
+4. Check PRODUCTION_CHECKLIST.md before deployment
+5. Customize templates and styles
+6. Add your content
+7. Test thoroughly
+8. Deploy to production
+
+For questions, refer to the documentation files or Django's official docs.

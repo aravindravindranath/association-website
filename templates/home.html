@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="jumbotron bg-light p-5 rounded-3 mb-4">
+        <h1 class="display-4">Welcome to Konkani Association of Southern California</h1>
+        <p class="lead">Promoting culture, celebrating traditions, and supporting our community members.</p>
+        <hr class="my-4">
+        <p>Join us in preserving our heritage and building a stronger community together.</p>
+        {% if not user.is_authenticated %}
+        <a class="btn btn-primary btn-lg" href="{% url 'members:register' %}" role="button">Become a Member</a>
+        {% endif %}
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-calendar-event display-4 text-primary"></i>
+                    <h5 class="card-title mt-3">Cultural Events</h5>
+                    <p class="card-text">Join our religious and cultural celebrations throughout the year.</p>
+                    <a href="{% url 'events:list' %}" class="btn btn-outline-primary">View Events</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-people display-4 text-primary"></i>
+                    <h5 class="card-title mt-3">Community Network</h5>
+                    <p class="card-text">Connect with fellow community members and build lasting relationships.</p>
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'members:directory' %}" class="btn btn-outline-primary">Member Directory</a>
+                    {% else %}
+                    <a href="{% url 'members:register' %}" class="btn btn-outline-primary">Join Now</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-heart display-4 text-primary"></i>
+                    <h5 class="card-title mt-3">Welfare Programs</h5>
+                    <p class="card-text">Supporting our community members in times of need.</p>
+                    <a href="{% url 'welfare:programs' %}" class="btn btn-outline-primary">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <h2>Latest News</h2>
+            <p>Stay updated with community announcements and achievements.</p>
+            <a href="{% url 'news:list' %}" class="btn btn-primary">Read All News</a>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Support Our Community</h5>
+                    <p class="card-text">Your donations help us serve our community better.</p>
+                    <a href="{% url 'payments:donate' %}" class="btn btn-light">Donate Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

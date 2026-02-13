@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ event.title }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-md-8">
+            {% if event.image %}
+            <img src="{{ event.image.url }}" class="img-fluid rounded mb-4" alt="{{ event.title }}">
+            {% endif %}
+            
+            <h2>{{ event.title }}</h2>
+            <span class="badge bg-primary">{{ event.get_event_type_display }}</span>
+            
+            <div class="my-4">
+                <h5>Event Details</h5>
+                <p><i class="bi bi-calendar"></i> <strong>Date:</strong> {{ event.start_date|date:"F d, Y" }}</p>
+                <p><i class="bi bi-clock"></i> <strong>Time:</strong> {{ event.start_date|time:"g:i A" }} - {{ event.end_date|time:"g:i A" }}</p>
+                <p><i class="bi bi-geo-alt"></i> <strong>Location:</strong> {{ event.location }}</p>
+                {% if event.address %}
+                <p class="text-muted">{{ event.address }}</p>
+                {% endif %}
+            </div>
+            
+            <div class="my-4">
+                <h5>Description</h5>
+                <p>{{ event.description|linebreaks }}</p>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Registration</h5>
+                    
+                    {% if event.max_attendees %}
+                    <p><i class="bi bi-people"></i> {{ event.attendee_count }}/{{ event.max_attendees }} registered</p>
+                    {% endif %}
+                    
+                    {% if user.is_authenticated %}
+                        {% if is_registered %}
+                        <div class="alert alert-success">
+                            <i class="bi bi-check-circle"></i> You are registered!
+                        </div>
+                        <a href="{% url 'events:cancel' event.pk %}" class="btn btn-danger w-100">Cancel Registration</a>
+                        {% else %}
+                            {% if event.is_full %}
+                            <div class="alert alert-warning">Event is full</div>
+                            {% else %}
+                            <a href="{% url 'events:register' event.pk %}" class="btn btn-primary w-100">Register Now</a>
+                            {% endif %}
+                        {% endif %}
+                    {% else %}
+                    <p class="text-muted">Please <a href="{% url 'members:login' %}">login</a> to register</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

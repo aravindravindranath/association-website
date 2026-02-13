@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}My Welfare Requests{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>My Welfare Requests</h2>
+    
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Program</th>
+                    <th>Submitted</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for request in requests %}
+                <tr>
+                    <td>{{ request.program.name }}</td>
+                    <td>{{ request.created_at|date:"M d, Y" }}</td>
+                    <td>
+                        <span class="badge bg-{% if request.status == 'approved' %}success{% elif request.status == 'rejected' %}danger{% else %}warning{% endif %}">
+                            {{ request.get_status_display }}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#request{{ request.pk }}">
+                            View Details
+                        </button>
+                    </td>
+                </tr>
+                
+                <!-- Modal for request details -->
+                <div class="modal fade" id="request{{ request.pk }}" tabindex="-1">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">{{ request.program.name }}</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <p><strong>Status:</strong> {{ request.get_status_display }}</p>
+                                <p><strong>Submitted:</strong> {{ request.created_at|date:"F d, Y" }}</p>
+                                <p><strong>Your Request:</strong></p>
+                                <p>{{ request.reason }}</p>
+                                {% if request.admin_notes %}
+                                <hr>
+                                <p><strong>Admin Notes:</strong></p>
+                                <p>{{ request.admin_notes }}</p>
+                                {% endif %}
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center text-muted">No requests submitted yet</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    <a href="{% url 'welfare:programs' %}" class="btn btn-primary">Browse Programs</a>
+</div>
+{% endblock %}

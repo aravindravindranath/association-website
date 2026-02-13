@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% block title %}Pending Member Approvals{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Pending Member Approvals</h2>
+            <p class="text-muted">Review and approve new member registrations</p>
+        </div>
+        {% if pending_count > 0 %}
+        <div>
+            <form method="post" action="{% url 'members:approve_all_pending' %}" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-success" onclick="return confirm('Approve all {{ pending_count }} pending member(s)?')">
+                    <i class="bi bi-check-all"></i> Approve All ({{ pending_count }})
+                </button>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+
+    {% if pending_count > 0 %}
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle"></i> 
+        You have <strong>{{ pending_count }}</strong> pending member registration{{ pending_count|pluralize }} awaiting approval.
+    </div>
+
+    <div class="row">
+        {% for member in pending_members %}
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header bg-warning text-dark">
+                    <i class="bi bi-clock-history"></i> Pending Approval
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 text-center">
+                            {% if member.profile_picture %}
+                            <img src="{{ member.profile_picture.url }}" class="rounded-circle" style="width: 80px; height: 80px; object-fit: cover;" alt="{{ member.get_full_name }}">
+                            {% else %}
+                            <div class="bg-secondary text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                                <i class="bi bi-person display-6"></i>
+                            </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-9">
+                            <h5 class="card-title">{{ member.get_full_name }}</h5>
+                            <p class="mb-1"><strong>Username:</strong> {{ member.username }}</p>
+                            <p class="mb-1"><strong>Email:</strong> <a href="mailto:{{ member.email }}">{{ member.email }}</a></p>
+                            {% if member.phone %}
+                            <p class="mb-1"><strong>Phone:</strong> {{ member.phone }}</p>
+                            {% endif %}
+                            <p class="mb-1"><strong>Membership Type:</strong> {{ member.get_membership_type_display }}</p>
+                            <p class="mb-1"><strong>Registered:</strong> {{ member.created_at|date:"F d, Y g:i A" }}</p>
+                            
+                            {% if member.bio %}
+                            <hr>
+                            <p class="mb-1"><strong>Bio:</strong></p>
+                            <p class="text-muted small">{{ member.bio|truncatewords:30 }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'members:approve_member' member.id %}" class="btn btn-success">
+                            <i class="bi bi-check-circle"></i> Approve
+                        </a>
+                        <a href="/admin/members/member/{{ member.id }}/change/" class="btn btn-info" target="_blank">
+                            <i class="bi bi-eye"></i> View Details
+                        </a>
+                        <a href="{% url 'members:reject_member' member.id %}" class="btn btn-danger" onclick="return confirm('Reject membership for {{ member.get_full_name }}?')">
+                            <i class="bi bi-x-circle"></i> Reject
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-success text-center">
+        <i class="bi bi-check-circle display-4"></i>
+        <h4 class="mt-3">All Caught Up!</h4>
+        <p>There are no pending member registrations at this time.</p>
+        <a href="/admin/members/member/" class="btn btn-primary">
+            <i class="bi bi-people"></i> View All Members
+        </a>
+    </div>
+    {% endif %}
+
+    <hr class="my-4">
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="bi bi-people display-4 text-primary"></i>
+                    <h5 class="card-title mt-3">All Members</h5>
+                    <p class="card-text">View and manage all members</p>
+                    <a href="/admin/members/member/" class="btn btn-outline-primary">
+                        View Members
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="bi bi-list-check display-4 text-success"></i>
+                    <h5 class="card-title mt-3">Member Directory</h5>
+                    <p class="card-text">Public member directory</p>
+                    <a href="{% url 'members:directory' %}" class="btn btn-outline-success">
+                        View Directory
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="bi bi-gear display-4 text-secondary"></i>
+                    <h5 class="card-title mt-3">Admin Panel</h5>
+                    <p class="card-text">Full admin dashboard</p>
+                    <a href="/admin/" class="btn btn-outline-secondary">
+                        Go to Admin
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

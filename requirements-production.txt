@@ -1,0 +1,19 @@
+# Production requirements (includes all base requirements plus deployment tools)
+
+# Base requirements
+Django>=5.0,<5.1
+django-crispy-forms>=2.3
+crispy-bootstrap5>=2024.10
+Pillow>=10.0.0
+python-decouple>=3.8
+stripe>=8.0.0
+django-phonenumber-field>=7.3.0
+phonenumbers>=8.13.0
+
+# Production server
+gunicorn>=21.0.0
+whitenoise>=6.6.0
+
+# Database support (optional - for PostgreSQL)
+psycopg2-binary>=2.9.9
+dj-database-url>=2.1.0

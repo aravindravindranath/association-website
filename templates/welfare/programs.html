@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Welfare Programs{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>Welfare Programs</h2>
+    <p class="lead">Supporting our community members in times of need</p>
+    
+    <div class="row">
+        {% for program in programs %}
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">{{ program.name }}</h5>
+                    <span class="badge bg-info mb-2">{{ program.get_program_type_display }}</span>
+                    <p class="card-text">{{ program.description }}</p>
+                    
+                    <h6 class="mt-3">Eligibility Criteria:</h6>
+                    <p class="small">{{ program.eligibility_criteria }}</p>
+                    
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'welfare:apply' program.pk %}" class="btn btn-primary">Apply Now</a>
+                    {% else %}
+                    <p class="text-muted">Please <a href="{% url 'members:login' %}">login</a> to apply</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <p class="text-center text-muted">No programs available at this time.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
